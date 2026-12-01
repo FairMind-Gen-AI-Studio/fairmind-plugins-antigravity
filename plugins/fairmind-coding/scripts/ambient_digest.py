@@ -236,7 +236,7 @@ def _plugin_version():
     module lives in <plugin>/scripts/, mirroring `_insights_session.plugin_version()`).
     Returns None on any failure — never raises."""
     try:
-        with open(os.path.join(_HERE, "..", ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
+        with open(os.path.join(_HERE, "..", "plugin.json"), encoding="utf-8") as fh:
             return json.load(fh).get("version")
     except Exception:
         return None

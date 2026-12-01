@@ -528,7 +528,7 @@ def plugin_version():
     A hand-mirror of `_insights_session.plugin_version` for property 3; the
     suite pins that the two answer the same."""
     try:
-        with open(os.path.join(_HERE, "..", ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
+        with open(os.path.join(_HERE, "..", "plugin.json"), encoding="utf-8") as fh:
             version = json.load(fh).get("version")
     except Exception:  # noqa: BLE001 — a version is never worth a raised stop
         return None

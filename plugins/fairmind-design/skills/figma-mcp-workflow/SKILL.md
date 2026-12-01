@@ -5,7 +5,7 @@ description: How to use the Figma MCP tools for design-to-code work. Use when re
 
 # Figma MCP Workflow
 
-Reference for using `mcp__claude_ai_Figma__*` in Fairmind design tasks.
+Reference for using `Figma MCP tool *` in Fairmind design tasks.
 
 ## URL parsing
 

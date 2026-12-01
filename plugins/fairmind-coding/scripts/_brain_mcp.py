@@ -131,7 +131,7 @@ def plugin_version():
     """The sibling `../.claude-plugin/plugin.json` version, or None. Never raises."""
     try:
         here = os.path.dirname(os.path.abspath(__file__))
-        with open(os.path.join(here, "..", ".claude-plugin", "plugin.json"),
+        with open(os.path.join(here, "..", "plugin.json"),
                   encoding="utf-8") as fh:
             version = json.load(fh).get("version")
     except Exception:  # noqa: BLE001 - a version is never worth a raised call

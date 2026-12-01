@@ -20,7 +20,7 @@ If either is missing, ask before proceeding.
 
 ## Procedure
 
-1. **Fetch Figma context.** Call `mcp__claude_ai_Figma__get_metadata` to enumerate variants and properties. Call `mcp__claude_ai_Figma__get_context_for_code_connect` for component-level guidance. Call `get_design_context` if you need the rendered structure.
+1. **Fetch Figma context.** Call `Figma MCP tool get_metadata` to enumerate variants and properties. Call `Figma MCP tool get_context_for_code_connect` for component-level guidance. Call `get_design_context` if you need the rendered structure.
 2. **Read the code.** Extract the prop interface, default values, allowed enum values, and any conditional behavior you need to map.
 3. **Check existing mapping.** Look for a `.figma.tsx` next to the component. Call `get_code_connect_map` to see what is already declared upstream. If a previous mapping exists, identify variants that no longer exist in Figma (orphaned) and props that have been removed from the code (dangling).
 4. **Generate or update.** Produce a `<Component>.figma.tsx` file mapping each Figma variant property to the corresponding code prop. Use exact Figma property names. Preserve any project-specific imports and helpers.

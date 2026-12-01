@@ -391,7 +391,7 @@ def step_config(cwd, toplevel, report):
     globals_ = _user_global_fairmind(config)
 
     if entry is None:
-        report.trap("no per-project entry for this checkout in ~/.claude.json — the "
+        report.trap("no per-project entry for this checkout in .agents/mcp_config.json (or ~/.claude.json) — the "
                     "plugin is not connected to any Fairmind project here")
         if globals_:
             report.info(f"a USER-GLOBAL Fairmind entry exists ({', '.join(globals_)}). It is "

@@ -21,7 +21,7 @@ If either is missing, ask for it before proceeding.
 ## Procedure
 
 1. **Read the code.** Open the component file. Identify every visual property (color, background, border, radius, shadow, spacing, typography) for every state: default, hover, active, focus, disabled. Note the exact value expression used (CSS variable, Tailwind class, hex, raw px).
-2. **Fetch the Figma source.** Call `mcp__claude_ai_Figma__get_design_context` with the node ID. If you need the visual reference, call `get_screenshot`. If you need the resolved variable values, call `get_variable_defs`. Use `get_metadata` to confirm the component variant set.
+2. **Fetch the Figma source.** Call `Figma MCP tool get_design_context` with the node ID. If you need the visual reference, call `get_screenshot`. If you need the resolved variable values, call `get_variable_defs`. Use `get_metadata` to confirm the component variant set.
 3. **Compare row by row.** For each visual property, compare code value vs Figma value across all states. Treat absence (e.g., no hover style) as an explicit mismatch if Figma defines one.
 4. **Token check.** For each value in the code, verify it resolves through a semantic token from the project's design system (typically declared in `styles/semantic.css` referencing `styles/primitives.css`). Hex literals, raw pixel values, and Tailwind arbitrary values (`text-[14px]`, `bg-[#3366ff]`) are violations unless DESIGN.md explicitly documents an exception.
 5. **DESIGN.md conformity.** If `DESIGN.md` exists in the project root, cross-check the component against any rules it states (typography scale, color usage, spacing scale, component-specific guidance).

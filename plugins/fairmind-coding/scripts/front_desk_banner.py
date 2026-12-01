@@ -41,7 +41,7 @@ def _wordmark_lines():
 
 def _version():
     """The version from the sibling .claude-plugin/plugin.json, or None if it can't be read."""
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".claude-plugin", "plugin.json")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plugin.json")
     try:
         with open(path, encoding="utf-8") as handle:
             version = json.load(handle).get("version")

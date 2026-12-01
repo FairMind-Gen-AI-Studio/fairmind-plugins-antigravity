@@ -152,7 +152,7 @@ def plugin_version():
     module lives in <plugin>/scripts/). Returns None on any failure — never raises."""
     try:
         here = os.path.dirname(os.path.abspath(__file__))
-        with open(os.path.join(here, "..", ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
+        with open(os.path.join(here, "..", "plugin.json"), encoding="utf-8") as fh:
             return json.load(fh).get("version")
     except Exception:
         return None

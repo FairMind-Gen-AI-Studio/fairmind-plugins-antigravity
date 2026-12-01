@@ -20,7 +20,7 @@ If `target` is missing, ask before proceeding.
 
 ## Procedure
 
-1. **Resolve the palette.** Call `mcp__claude_ai_Figma__get_variable_defs` to fetch the design-system color variables. Cross-reference with `styles/primitives.css` if present.
+1. **Resolve the palette.** Call `Figma MCP tool get_variable_defs` to fetch the design-system color variables. Cross-reference with `styles/primitives.css` if present.
 2. **Open the target.** `browser_navigate` to the URL. `browser_take_screenshot` for the visual reference.
 3. **Walk the DOM.** Use `browser_evaluate` to enumerate every visible text node and every informative UI component (input borders, focus rings, icon buttons). For each, capture the computed foreground color and the effective background. Resolve transparency by composing against the layer beneath.
 4. **Compute contrast.** Use the WCAG relative luminance formula. Account for:
