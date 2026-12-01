@@ -192,6 +192,13 @@ def _project_entry(config, root):
     subdirectory; this command resolves the toplevel before anything else and
     works only there, so a second lookup on the same string would be a dead
     branch dressed as a fallback."""
+    try:
+        import _agy_mcp
+        agy_entry = _agy_mcp.antigravity_project_entry(root, root)
+        if isinstance(agy_entry, dict):
+            return agy_entry
+    except Exception:
+        pass
     projects = config.get("projects") if isinstance(config, dict) else None
     projects = projects if isinstance(projects, dict) else {}
     entry = projects.get(root)
@@ -262,7 +269,15 @@ def _user_global_fairmind(config):
     there sees a working MCP in chat and a plugin that captures nothing, so the
     absence of an explanation is the whole defect."""
     servers = config.get("mcpServers") if isinstance(config, dict) else None
-    return S._fairmind_keys(servers)
+    keys = list(S._fairmind_keys(servers))
+    try:
+        import _agy_mcp
+        for k in _agy_mcp.antigravity_global_fairmind_keys():
+            if k not in keys:
+                keys.append(k)
+    except Exception:
+        pass
+    return keys
 
 
 def _committed_mcp_json(toplevel):
@@ -362,9 +377,9 @@ def _how_to_configure(report, config=None, cwd=None):
     report.info("    1. In Studio, open your avatar -> Developer, and select this project.")
     report.info("    2. Copy the project API key and the Claude Code MCP snippet.")
     report.info("    3. From THIS directory (the entry must be per-project, not global):")
-    report.info("         claude mcp add-json --scope local Fairmind '<the snippet>'")
-    report.info("       `--scope local` writes projects[<this repo>] in ~/.claude.json.")
-    report.info("       `--scope project` would commit the key into .mcp.json — do not.")
+    report.info("         In Antigravity, add the Fairmind entry to <this repo>/.agents/mcp_config.json")
+    report.info("         (and add `.agents/mcp_config.json` to `.git/info/exclude` so the token is never committed).")
+    report.info("       Do not put a per-project Fairmind key in ~/.gemini/config/mcp_config.json (global scope is ignored by design).")
     report.info("    4. Re-run /fairmind-connect.")
 
 

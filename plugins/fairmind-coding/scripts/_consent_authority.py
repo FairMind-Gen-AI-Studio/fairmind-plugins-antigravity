@@ -1980,12 +1980,19 @@ def fairmind_delivery_target(cwd, toplevel):
     (None, None) on any uncertainty (no per-project Fairmind MCP, disabled,
     missing url/header) — the caller degrades to a spool-only no-op. The token is
     returned for immediate per-request use only; it is never persisted or logged."""
-    claude_json = _read_json(os.path.join(os.path.expanduser("~"), ".claude.json"))
-    projects = claude_json.get("projects") if isinstance(claude_json, dict) else None
-    projects = projects if isinstance(projects, dict) else {}
-    proj = projects.get(cwd)
+    proj = None
+    try:
+        import _agy_mcp
+        proj = _agy_mcp.antigravity_project_entry(cwd, toplevel)
+    except Exception:
+        proj = None
     if not isinstance(proj, dict):
-        proj = projects.get(toplevel) if toplevel else None
+        claude_json = _read_json(os.path.join(os.path.expanduser("~"), ".claude.json"))
+        projects = claude_json.get("projects") if isinstance(claude_json, dict) else None
+        projects = projects if isinstance(projects, dict) else {}
+        proj = projects.get(cwd)
+        if not isinstance(proj, dict):
+            proj = projects.get(toplevel) if toplevel else None
     if not isinstance(proj, dict):
         return None, None
     servers = proj.get("mcpServers")

@@ -67,6 +67,13 @@ def _project_entry(cwd, toplevel):
 
     The exact `cwd` string comes first because that is how the harness keys a
     project."""
+    try:
+        import _agy_mcp
+        agy_proj = _agy_mcp.antigravity_project_entry(cwd, toplevel)
+        if isinstance(agy_proj, dict):
+            return agy_proj
+    except Exception:
+        pass
     projects = _projects()
     proj = projects.get(cwd)
     if not isinstance(proj, dict):
