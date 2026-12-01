@@ -1,0 +1,128 @@
+{
+  "fairmind-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/agy-hook-bridge.py SessionStart hooks/scripts/python-floor.sh",
+        "timeout": 5
+      },
+      {
+        "type": "command",
+        "command": "python3 ./hooks/agy-hook-bridge.py SessionStart hooks/scripts/session-start-insights.sh",
+        "timeout": 5
+      },
+      {
+        "type": "command",
+        "command": "python3 ./hooks/agy-hook-bridge.py SessionStart hooks/scripts/artifact-cards.sh refresh",
+        "timeout": 20
+      },
+      {
+        "type": "command",
+        "command": "python3 ./hooks/agy-hook-bridge.py SessionStart hooks/scripts/brain-brief.sh",
+        "timeout": 5
+      }
+    ]
+  },
+  "fairmind-pre-tool": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py PreToolUse hooks/scripts/validate-fairmind-path.sh",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py PreToolUse hooks/scripts/artifact-cards.sh gate",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py PreToolUse hooks/scripts/artifact-cards.sh bash-gate",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "invoke_subagent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py PreToolUse hooks/scripts/inject-context.sh check",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py PreToolUse hooks/scripts/brain-answer.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "fairmind-post-tool": {
+    "PostToolUse": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py PostToolUse hooks/scripts/trace-op.sh",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py PostToolUse hooks/scripts/brain-record-answer.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py --if-cmd-regex '^gh pr merge .*' PostToolUse hooks/scripts/artifact-cards.sh pr-closed",
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "command": "python3 ./hooks/agy-hook-bridge.py --if-cmd-regex '^gh pr close .*' PostToolUse hooks/scripts/artifact-cards.sh pr-closed",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  },
+  "fairmind-stop": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/agy-hook-bridge.py Stop hooks/scripts/loop-check.sh",
+        "timeout": 600
+      },
+      {
+        "type": "command",
+        "command": "python3 ./hooks/agy-hook-bridge.py Stop hooks/scripts/capture-orchestrator-tokens.sh",
+        "timeout": 10
+      }
+    ]
+  }
+}
