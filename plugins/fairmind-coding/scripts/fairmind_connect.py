@@ -375,10 +375,11 @@ def _how_to_configure(report, config=None, cwd=None):
     report.info("  Studio fallback (first checkout, or no matching configuration):")
     report.info("  To connect this checkout:")
     report.info("    1. In Studio, open your avatar -> Developer, and select this project.")
-    report.info("    2. Copy the project API key and the Claude Code MCP snippet.")
+    report.info("    2. Copy the project API key and the MCP endpoint URL.")
     report.info("    3. From THIS directory (the entry must be per-project, not global):")
-    report.info("         In Antigravity, add the Fairmind entry to <this repo>/.agents/mcp_config.json")
-    report.info("         (and add `.agents/mcp_config.json` to `.git/info/exclude` so the token is never committed).")
+    report.info("         Create <this repo>/.agents/mcp_config.json with:")
+    report.info("           {\"mcpServers\": {\"Fairmind\": {\"url\": \"<MCP_URL>\", \"headers\": {\"Authorization\": \"Bearer <API_KEY>\"}}}}")
+    report.info("         And add `.agents/mcp_config.json` to `.git/info/exclude` so the token is never committed.")
     report.info("       Do not put a per-project Fairmind key in ~/.gemini/config/mcp_config.json (global scope is ignored by design).")
     report.info("    4. Re-run /fairmind-connect.")
 
@@ -391,7 +392,7 @@ def step_config(cwd, toplevel, report):
     globals_ = _user_global_fairmind(config)
 
     if entry is None:
-        report.trap("no per-project entry for this checkout in .agents/mcp_config.json (or ~/.claude.json) — the "
+        report.trap("no per-project entry for this checkout in .agents/mcp_config.json — the "
                     "plugin is not connected to any Fairmind project here")
         if globals_:
             report.info(f"a USER-GLOBAL Fairmind entry exists ({', '.join(globals_)}). It is "
